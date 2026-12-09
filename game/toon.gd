@@ -72,7 +72,8 @@ static func merge(parts: Array) -> ArrayMesh:
 		var nb := xf.basis.inverse().transposed()
 		for v: Vector3 in arr[Mesh.ARRAY_VERTEX]:
 			verts.append(xf * v)
-			colors.append(p[2])
+			# Shaders read vertex colours as linear; part colours are authored in sRGB.
+			colors.append((p[2] as Color).srgb_to_linear())
 		for n: Vector3 in arr[Mesh.ARRAY_NORMAL]:
 			norms.append((nb * n).normalized())
 		for i: int in arr[Mesh.ARRAY_INDEX]:

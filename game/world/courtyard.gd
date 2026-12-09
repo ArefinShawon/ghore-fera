@@ -28,6 +28,7 @@ func _ready() -> void:
 	_build_palms()
 	_build_bushes()
 	_build_fence()
+	_merge_static_parts()
 
 
 func _build_ground() -> void:
@@ -372,3 +373,36 @@ func _add_collider(shape: Shape3D, pos: Vector3) -> void:
 	body.add_child(cs)
 	body.position = pos
 	add_child(body)
+
+
+## Folds the many small flat-coloured parts (house, ghat, pots, haystack) into
+## one vertex-coloured mesh per outline width, so they draw in a few calls.
+## Textured, animated or scripted parts keep their own nodes.
+func _merge_static_parts() -> void:
+	var groups := {}
+	for child in get_children():
+		var mi := child as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var mat := mi.material_override as ShaderMaterial
+		if mat == null or mat.shader != Toon.TOON_SHADER:
+			continue
+		if mat.get_shader_parameter("albedo_texture") != null:
+			continue
+		var outline := 0.0
+		if mat.next_pass is ShaderMaterial:
+			outline = (mat.next_pass as ShaderMaterial).get_shader_parameter("outline_width")
+		var key := str(outline)
+		if not groups.has(key):
+			groups[key] = {"outline": outline, "parts": [], "nodes": []}
+		groups[key]["parts"].append([mi.mesh, mi.transform, mat.get_shader_parameter("albedo")])
+		groups[key]["nodes"].append(mi)
+	for key: String in groups:
+		var g: Dictionary = groups[key]
+		var merged := MeshInstance3D.new()
+		merged.name = "Merged_" + key
+		merged.mesh = Toon.merge(g["parts"])
+		merged.material_override = Toon.vertex_color_material(g["outline"])
+		add_child(merged)
+		for node: MeshInstance3D in g["nodes"]:
+			node.queue_free()
