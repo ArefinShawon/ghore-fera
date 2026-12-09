@@ -22,7 +22,7 @@ func _ready() -> void:
 	pivot_offset = Vector2(SIZE, SIZE) / 2.0
 	focus_mode = Control.FOCUS_NONE
 	add_theme_font_override("font", UiTheme.BOLD)
-	add_theme_font_size_override("font_size", 26)
+	add_theme_font_size_override("font_size", 24)
 	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
 		var is_down: bool = state.contains("pressed")
 		add_theme_stylebox_override(state, _circle(Color("fff3d6") if is_down else Color("fff8ea")))

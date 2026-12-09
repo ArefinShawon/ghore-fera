@@ -20,11 +20,15 @@ const KEYS := [
 @export var day_seconds := 600.0
 @export var hour := 8.5
 @export var running := true
+## Seconds between light updates. Changing sky colours re-bakes sky radiance,
+## so don't do it every frame; game time moves ~1 minute per real second.
+@export var update_interval := 0.33
 
 var sun: DirectionalLight3D
 var env: Environment
 var sky_material: ProceduralSkyMaterial
 var light_scale := 1.0
+var _since_update := INF
 
 
 static func advance(h: float, delta: float, seconds_per_day: float) -> float:
@@ -90,7 +94,11 @@ func _process(delta: float) -> void:
 		if hour >= DAY_END:
 			hour = DAY_START
 			day_ended.emit()
-	apply()
+			_since_update = INF
+	_since_update += delta
+	if _since_update >= update_interval:
+		_since_update = 0.0
+		apply()
 
 
 func apply() -> void:
