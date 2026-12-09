@@ -15,6 +15,7 @@ var player: Player
 var clock_label: Label
 var action_button: ActionButton
 var dialogue: DialogueBox
+var audio: AudioDirector
 var _clock_timer := 0.0
 
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 	rig.joystick = joystick
 	_build_nani()
 	_wire_interaction()
+	_build_audio()
 	Game.settings_changed.connect(_apply_settings)
 	_apply_settings()
 
@@ -79,6 +81,19 @@ func _build_day_cycle() -> void:
 		day.light_scale = COMPAT_LIGHT_SCALE
 	add_child(day)
 	day.apply()
+
+
+func _build_audio() -> void:
+	audio = AudioDirector.new()
+	audio.day = day
+	audio.player = player
+	add_child(audio)
+	action_button.used.connect(func(_t: Interactable) -> void: audio.play_ui())
+	var cow := Cow.new()
+	cow.audio = audio
+	cow.position = Vector3(-7.4, 0, -2.2)
+	cow.rotation.y = 2.7
+	add_child(cow)
 
 
 func _build_nani() -> void:
