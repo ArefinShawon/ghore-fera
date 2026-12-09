@@ -65,6 +65,7 @@ func _build_critters() -> void:
 		goat.position = spec[0]
 		goat.roam = 2.5
 		goat.coat = spec[1]
+		goat.audio = audio
 		goat.scale = Vector3.ONE * 1.25
 		add_child(goat)
 	for i in 3:
@@ -73,6 +74,7 @@ func _build_critters() -> void:
 		duck.home = Vector3(11, 0, 5)
 		duck.position = Vector3(11 + (i - 1) * 1.5, 0, 5 + (i % 2) * 1.2)
 		duck.roam = 3.8
+		duck.audio = audio
 		add_child(duck)
 	var paddy := Paddy.new()
 	paddy.position = Vector3(-25, 0, 6)

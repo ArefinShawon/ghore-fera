@@ -395,6 +395,50 @@ def cluck():
     write_wav("cluck", normalize(out, 0.6))
 
 
+def formant_voice(n, f0_of, f1, f2, rng, breath=0.0, max_hz=5000):
+    """Glottal-ish harmonic stack shaped by two formants; f0_of(t) gives pitch."""
+    phases = [0.0] * 60
+    out = []
+    air = lowpass(noise(n, rng), 3000) if breath else [0.0] * n
+    for i in range(n):
+        t = i / n
+        f0 = f0_of(t)
+        v = 0.0
+        for k in range(60):
+            hz = f0 * (k + 1)
+            if hz > max_hz:
+                break
+            phases[k] += TAU * hz / RATE
+            w = math.exp(-(((hz - f1) / 220) ** 2)) + 0.7 * math.exp(-(((hz - f2) / 300) ** 2)) + 0.1 / (k + 1)
+            v += w * math.sin(phases[k])
+        out.append(v + air[i] * breath)
+    return out
+
+
+def goat_bleat():
+    rng = random.Random(61)
+    n = int(0.95 * RATE)
+    # Nasal "meeeh" with a fast wobble, pitch sagging at the end.
+    voice = formant_voice(
+        n,
+        lambda t: 430 - 70 * t + 22 * math.sin(t * 70.0),
+        900, 1900, rng, breath=0.5,
+    )
+    out = [v * min(i / (0.06 * RATE), 1.0) * min((n - i) / (0.3 * RATE), 1.0) for i, v in enumerate(voice)]
+    write_wav("goat_bleat", normalize(out, 0.7))
+
+
+def duck_quack():
+    rng = random.Random(62)
+    out = silence(0.55)
+    for start, f in [(0.0, 330), (0.2, 300)]:
+        n = int(0.14 * RATE)
+        voice = formant_voice(n, lambda t, f=f: f - 70 * t, 1100, 2300, rng, breath=0.9)
+        env = [math.sin(math.pi * (i / n)) ** 0.5 for i in range(n)]
+        mix_into(out, [v * e for v, e in zip(voice, env)], int(start * RATE))
+    write_wav("duck_quack", normalize(out, 0.6))
+
+
 def main():
     music("music_morning", MORNING, 62, 72, 1)
     music("music_evening", EVENING, 57, 58, 2)
@@ -414,6 +458,8 @@ def main():
     splash()
     chime()
     cluck()
+    goat_bleat()
+    duck_quack()
 
 
 if __name__ == "__main__":

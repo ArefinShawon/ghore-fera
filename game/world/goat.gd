@@ -2,6 +2,7 @@ class_name Goat
 extends Critter
 ## A village goat: grazes with its head down, ambles a few steps, grazes again.
 
+const BLEAT := preload("res://assets/audio/goat_bleat.wav")
 const HEAD_UP := Vector3(0, 0.95, 0.4)
 const HEAD_DOWN := Vector3(0, 0.38, 0.5)
 
@@ -14,6 +15,8 @@ var _grazing := false
 
 func _ready() -> void:
 	walk_speed = 0.45
+	call_sound = BLEAT
+	call_gap = Vector2(25.0, 60.0)
 	super()
 
 

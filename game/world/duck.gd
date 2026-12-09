@@ -2,6 +2,7 @@ class_name Duck
 extends Critter
 ## A white duck paddling about the pond, dipping its head now and then.
 
+const QUACK := preload("res://assets/audio/duck_quack.wav")
 const WATER_Y := 0.07
 const HEAD_AT := Vector3(0, 0.33, 0.17)
 
@@ -12,6 +13,8 @@ static var _mesh_cache: Dictionary = {}
 
 func _ready() -> void:
 	walk_speed = 0.35
+	call_sound = QUACK
+	call_gap = Vector2(15.0, 40.0)
 	super()
 	position.y = WATER_Y
 
