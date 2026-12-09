@@ -38,23 +38,30 @@ func _build_bunds() -> void:
 
 
 func _build_rice() -> void:
+	add_child(rice_field(SIZE - Vector2(1.0, 1.0), false, 21))
+
+
+## Rows of rice clumps filling a rectangle centred on the origin, as one MultiMesh.
+## Ripe rice is golden and a little taller.
+static func rice_field(size: Vector2, ripe: bool, seed_value: int) -> MultiMeshInstance3D:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 21
+	rng.seed = seed_value
 	var spots: Array[Transform3D] = []
-	var x := -SIZE.x / 2.0 + 0.6
-	while x < SIZE.x / 2.0 - 0.5:
-		var z := -SIZE.y / 2.0 + 0.6
-		while z < SIZE.y / 2.0 - 0.5:
+	var height := 1.4 if ripe else 1.0
+	var x := -size.x / 2.0
+	while x < size.x / 2.0:
+		var z := -size.y / 2.0
+		while z < size.y / 2.0:
 			var jitter := Vector3(rng.randf_range(-0.12, 0.12), 0.06, rng.randf_range(-0.12, 0.12))
 			var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(
-				Vector3.ONE * rng.randf_range(0.8, 1.2)
+				Vector3(1.0, height, 1.0) * rng.randf_range(0.8, 1.2)
 			)
 			spots.append(Transform3D(basis, Vector3(x, 0, z) + jitter))
 			z += SPACING
 		x += SPACING
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = clump_mesh()
+	mm.mesh = clump_mesh(ripe)
 	mm.instance_count = spots.size()
 	for i in spots.size():
 		mm.set_instance_transform(i, spots[i])
@@ -62,11 +69,11 @@ func _build_rice() -> void:
 	mmi.multimesh = mm
 	mmi.material_override = Toon.vertex_color_material(0.0)
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mmi)
+	return mmi
 
 
 ## Five leaning blades, darker at the foot and lighter at the tip.
-static func clump_mesh() -> ArrayMesh:
+static func clump_mesh(ripe := false) -> ArrayMesh:
 	var parts: Array = []
 	for i in 5:
 		var yaw := TAU * i / 5.0
@@ -79,7 +86,11 @@ static func clump_mesh() -> ArrayMesh:
 		blade.cap_top = false
 		blade.cap_bottom = false
 		var lean := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, 0.28)
-		var tint := Color("78b648").lerp(Color("b4d96a"), float(i % 3) / 3.0)
+		var tint := (
+			Color("c9a23a").lerp(Color("ecd27a"), float(i % 3) / 3.0)
+			if ripe
+			else Color("78b648").lerp(Color("b4d96a"), float(i % 3) / 3.0)
+		)
 		parts.append([blade, Transform3D(lean, lean * Vector3(0, 0.25, 0)), tint])
 	return Toon.merge(parts)
 

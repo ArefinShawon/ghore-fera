@@ -34,6 +34,8 @@ func _draw() -> void:
 			_draw_drop(c, a)
 		"catch_fish":
 			_draw_fish(c, a)
+		"harvest_rice":
+			_draw_sheaf(c, a)
 	if done:
 		var b := c + Vector2(r * 0.55, r * 0.55)
 		draw_circle(b, 12, UiTheme.LEAF)
@@ -75,3 +77,12 @@ func _draw_fish(c: Vector2, a: float) -> void:
 		PackedVector2Array([c + Vector2(8, 0), c + Vector2(17, -8), c + Vector2(17, 8)]), col
 	)
 	draw_circle(c + Vector2(-10, -2), 1.8, Color(1, 1, 1, a))
+
+
+func _draw_sheaf(c: Vector2, a: float) -> void:
+	var gold := Color(0.85, 0.66, 0.2, a)
+	for k in 5:
+		var lean := (k - 2) * 4.0
+		draw_line(c + Vector2(lean * 0.3, 12), c + Vector2(lean, -12), gold, 2.4, true)
+		draw_circle(c + Vector2(lean, -13), 2.6, gold)
+	draw_line(c + Vector2(-6, 5), c + Vector2(6, 5), Color(0.55, 0.38, 0.2, a), 2.6, true)

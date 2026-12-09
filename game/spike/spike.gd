@@ -108,7 +108,7 @@ func _build_chores() -> void:
 	book.start_day(Game.save.day)
 	book.changed.connect(_on_chores_changed)
 	book.completed.connect(_on_chore_completed)
-	for chore: Chore in [FeedChickens.new(), WaterPlants.new(), CatchFish.new()]:
+	for chore: Chore in [FeedChickens.new(), WaterPlants.new(), CatchFish.new(), HarvestRice.new()]:
 		chore.setup(book, player, audio)
 		add_child(chore)
 		chores.append(chore)

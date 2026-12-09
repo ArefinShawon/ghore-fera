@@ -1,6 +1,6 @@
 extends GutTest
 ## Plays the first day end to end through the real action button:
-## talk to Nani, do the three chores, check coins and the save.
+## talk to Nani, do the four chores, check coins and the save.
 
 const TEST_SAVE := "user://test_playthrough_save.json"
 
@@ -106,10 +106,17 @@ func test_first_day() -> void:
 	await wait_seconds(1.3)
 	assert_true(book.is_done("catch_fish"))
 
+	# Cut the ripe rice, section by section.
+	for x: float in [-29.0, -25.0, -21.0]:
+		await _go(Vector3(x, 0.1, -2.6), Vector3(x, 0, -4.0), "ACTION_CUT")
+		await _hold()
+		await wait_frames(2)
+	assert_true(book.is_done("harvest_rice"))
+
 	assert_true(book.all_done())
-	assert_eq(Game.save.coins, 35)
+	assert_eq(Game.save.coins, 55)
 	var saved := SaveData.load_from(TEST_SAVE)
-	assert_eq(saved.coins, 35)
+	assert_eq(saved.coins, 55)
 	assert_true(ChoreBook.from_dict(saved.chores).all_done())
 
 

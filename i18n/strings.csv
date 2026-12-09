@@ -38,8 +38,8 @@ NANI,Nani,নানি
 NANI_HELLO_1,"You're here, dear! Was the journey alright?","এসে পড়েছিস, সোনা! পথে কষ্ট হয়নি তো?"
 NANI_HELLO_2,It's an autumn morning. Look how blue the sky is!,"আজ শরতের সকাল। আকাশটা দেখ, কী নীল!"
 NANI_HELLO_3,"Have a look around the courtyard, then come back to me.","উঠানটা ঘুরে দেখ, তারপর আমার কাছে আসিস।"
-NANI_CHORES_1,Will you help your Nani with three things today?,আজ নানুকে তিনটা কাজে একটু সাহায্য করবি?
-NANI_CHORES_2,"Feed the hens, water the vegetables, and catch a fish for dinner.","মুরগিগুলোকে খাবার দে, সবজিতে পানি দে, আর রাতের জন্য একটা মাছ ধর।"
+NANI_CHORES_1,Will you help your Nani with four things today?,আজ নানুকে চারটা কাজে একটু সাহায্য করবি?
+NANI_CHORES_2,"Feed the hens, water the vegetables, and catch a fish for dinner, and cut the ripe rice by the paddy.","মুরগিগুলোকে খাবার দে, সবজিতে পানি দে, রাতের জন্য একটা মাছ ধর, আর ধানক্ষেতের পাকা ধান কাট।"
 NANI_CHORES_3,The grain bowl is on the veranda. The watering can is by the vegetable beds.,"দানার বাটি বারান্দায়। ঝাঁঝরিটা সবজির বেডের পাশে।"
 NANI_REMIND,There's still a little work left. Take your time.,"এখনো একটু কাজ বাকি আছে। ধীরে ধীরে কর।"
 NANI_THANKS,"All done! What would I do without you, dear.","সব হয়ে গেছে! তুই না থাকলে আমি কী করতাম, সোনা।"
@@ -47,11 +47,13 @@ ACTION_PICK_UP,Pick up,তুলে নাও
 ACTION_SCATTER,Scatter,ছিটাও
 ACTION_FILL,Fill,ভরো
 ACTION_WATER,Water,পানি দাও
+ACTION_CUT,Cut,কাটো
 ACTION_FISH,Fish,মাছ ধরো
 ACTION_PULL,Pull!,টান দাও!
 CHORE_FEED_CHICKENS,Feed the hens,মুরগিকে খাবার দাও
 CHORE_WATER_PLANTS,Water the vegetables,সবজিতে পানি দাও
 CHORE_CATCH_FISH,Catch a fish,একটা মাছ ধরো
+CHORE_HARVEST_RICE,Cut the ripe rice,পাকা ধান কাটো
 HUD_DAY,Day %s,দিন %s
 TITLE_TAGLINE,Autumn days at Nani's village home,নানাবাড়িতে শরতের দিন
 CONTINUE,Continue,চালিয়ে যাও

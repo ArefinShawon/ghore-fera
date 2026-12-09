@@ -10,6 +10,7 @@ const CHORES := [
 	{"id": "feed_chickens", "title": "CHORE_FEED_CHICKENS", "reward": 10},
 	{"id": "water_plants", "title": "CHORE_WATER_PLANTS", "reward": 10},
 	{"id": "catch_fish", "title": "CHORE_CATCH_FISH", "reward": 15},
+	{"id": "harvest_rice", "title": "CHORE_HARVEST_RICE", "reward": 20},
 ]
 
 var day := 1
