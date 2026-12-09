@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Ghore Fera"
 config/description="A cozy village life game set in Bangladesh."
-run/main_scene="res://game/main.tscn"
+run/main_scene="res://game/spike/spike.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [display]
