@@ -31,7 +31,7 @@ func _ready() -> void:
 		_sheaves.append(sheaf)
 		var spot := make_interactable("ACTION_CUT", Vector3(x, 0.4, PLOT.z + 2.4), 2.0, HOLD)
 		spot.interacted.connect(_on_cut.bind(i))
-		spot.hold_started.connect(func() -> void: sfx("grain_scatter"))
+		spot.hold_started.connect(func() -> void: sfx("cut_rice"))
 		spots.append(spot)
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()

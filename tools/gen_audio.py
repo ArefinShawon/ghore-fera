@@ -338,6 +338,24 @@ def grain_scatter():
     write_wav("grain_scatter", normalize(out, 0.6))
 
 
+def cut_rice():
+    """Three sickle swishes, each ending in a crackle of snapped stalks."""
+    rng = random.Random(63)
+    out = silence(1.2)
+    for k in range(3):
+        start = 0.05 + k * 0.38
+        n = int(0.22 * RATE)
+        sw = highpass(lowpass(noise(n, rng), 3500), 900)
+        env = [math.sin(math.pi * (i / n) ** 0.7) ** 2 for i in range(n)]
+        mix_into(out, [s * e for s, e in zip(sw, env)], int(start * RATE), 0.7)
+        for _ in range(9):
+            m = int(0.01 * RATE)
+            tick = highpass(noise(m, rng), 2500)
+            g = [tick[i] * math.exp(-i / (0.002 * RATE)) for i in range(m)]
+            mix_into(out, g, int((start + rng.uniform(0.14, 0.3)) * RATE), rng.uniform(0.3, 0.8))
+    write_wav("cut_rice", normalize(out, 0.55))
+
+
 def water_pour():
     rng = random.Random(62)
     n = int(1.6 * RATE)
@@ -460,6 +478,7 @@ def main():
     cluck()
     goat_bleat()
     duck_quack()
+    cut_rice()
 
 
 if __name__ == "__main__":

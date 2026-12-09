@@ -30,6 +30,7 @@ const SFX := {
 	"splash": preload("res://assets/audio/splash.wav"),
 	"chime": preload("res://assets/audio/chime.wav"),
 	"cluck": preload("res://assets/audio/cluck.wav"),
+	"cut_rice": preload("res://assets/audio/cut_rice.wav"),
 }
 const SFX_VOICES := 4
 
