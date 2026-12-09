@@ -11,6 +11,8 @@ const TURN_SPEED := 10.0
 var joystick: TouchJoystick
 var camera_rig: Node3D
 var speed := 0.0
+## Set while a dialogue or menu owns the screen; the player stands still.
+var input_locked := false
 
 @onready var model: Node3D = $Model
 
@@ -45,6 +47,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _read_input() -> Vector2:
+	if input_locked:
+		return Vector2.ZERO
 	var v := joystick.output if joystick else Vector2.ZERO
 	if v == Vector2.ZERO:
 		v = Vector2(

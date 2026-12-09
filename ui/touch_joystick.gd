@@ -29,6 +29,12 @@ func owns_touch(index: int) -> bool:
 	return index == _touch_index
 
 
+func _notification(what: int) -> void:
+	# A hidden joystick never sees the release, so drop any held touch.
+	if what == NOTIFICATION_VISIBILITY_CHANGED and not visible:
+		_release()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch

@@ -7,25 +7,36 @@ const CAMERA_SCRIPT := preload("res://game/player/camera_rig.gd")
 const COMPAT_LIGHT_SCALE := 0.6
 
 var sun: DirectionalLight3D
+var env: Environment
+var sky_mat: ProceduralSkyMaterial
 var overlay: DebugOverlay
+var day: DayCycle
+var player: Player
+var clock_label: Label
+var action_button: ActionButton
+var dialogue: DialogueBox
+var _clock_timer := 0.0
 
 
 func _ready() -> void:
 	_build_environment()
 	add_child(Courtyard.new())
-	var player := _build_player()
+	_build_day_cycle()
+	player = _build_player()
 	var rig := _build_camera(player)
 	var joystick := _build_ui()
 	player.joystick = joystick
 	player.camera_rig = rig
 	rig.joystick = joystick
+	_build_nani()
+	_wire_interaction()
 	Game.settings_changed.connect(_apply_settings)
 	_apply_settings()
 
 
 func _build_environment() -> void:
-	var env := Environment.new()
-	var sky_mat := ProceduralSkyMaterial.new()
+	env = Environment.new()
+	sky_mat = ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color("3f8fd2")
 	sky_mat.sky_horizon_color = Color("cfe6ee")
 	sky_mat.ground_horizon_color = Color("cfe6ee")
@@ -59,26 +70,79 @@ func _build_environment() -> void:
 	add_child(sun)
 
 
+func _build_day_cycle() -> void:
+	day = DayCycle.new()
+	day.sun = sun
+	day.env = env
+	day.sky_material = sky_mat
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		day.light_scale = COMPAT_LIGHT_SCALE
+	add_child(day)
+	day.apply()
+
+
+func _build_nani() -> void:
+	var nani := Nani.new()
+	nani.position = Vector3(2.2, 0, -4.6)
+	nani.player = player
+	nani.talk_requested.connect(_on_talk)
+	add_child(nani)
+
+
+func _wire_interaction() -> void:
+	var interactor := Interactor.new()
+	interactor.position.y = 0.8
+	interactor.target_changed.connect(
+		func(t: Interactable) -> void:
+			if not dialogue.is_open():
+				action_button.set_target(t)
+	)
+	player.add_child(interactor)
+	action_button.used.connect(func(t: Interactable) -> void: t.interact(player))
+	dialogue.finished.connect(_on_dialogue_finished.bind(interactor))
+
+
+func _on_talk(lines: Array) -> void:
+	player.input_locked = true
+	player.joystick.visible = false
+	action_button.visible = false
+	dialogue.show_lines(lines)
+
+
+func _on_dialogue_finished(interactor: Interactor) -> void:
+	player.input_locked = false
+	player.joystick.visible = true
+	action_button.set_target(interactor.target)
+
+
+func _process(delta: float) -> void:
+	_clock_timer -= delta
+	if _clock_timer <= 0.0:
+		_clock_timer = 0.5
+		var period := tr(DayCycle.period_key(day.hour))
+		clock_label.text = "%s  %s" % [period, Lang.num(DayCycle.clock(day.hour))]
+
+
 func _build_player() -> Player:
-	var player: Player = PLAYER_SCRIPT.new()
+	var p: Player = PLAYER_SCRIPT.new()
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.3
 	capsule.height = 1.5
 	shape.shape = capsule
 	shape.position.y = 0.75
-	player.add_child(shape)
+	p.add_child(shape)
 
 	var model := PlaceholderModel.build(Game.save.gender, Game.save.outfit_color())
 	model.rotation.y = PI  # face into the courtyard, away from the camera
-	player.add_child(model)
+	p.add_child(model)
 
-	player.position = Vector3(0, 0.1, 2)
-	add_child(player)
-	return player
+	p.position = Vector3(0, 0.1, 2)
+	add_child(p)
+	return p
 
 
-func _build_camera(player: Player) -> CameraRig:
+func _build_camera(target: Player) -> CameraRig:
 	var rig: CameraRig = CAMERA_SCRIPT.new()
 	var arm := SpringArm3D.new()
 	arm.name = "SpringArm3D"
@@ -86,13 +150,13 @@ func _build_camera(player: Player) -> CameraRig:
 	var probe := SphereShape3D.new()
 	probe.radius = 0.25
 	arm.shape = probe
-	arm.add_excluded_object(player.get_rid())
+	arm.add_excluded_object(target.get_rid())
 	var cam := Camera3D.new()
 	cam.fov = 60.0
 	arm.add_child(cam)
 	rig.add_child(arm)
-	rig.target = player
-	rig.position = player.position + Vector3(0, 1.4, 0)
+	rig.target = target
+	rig.position = target.position + Vector3(0, 1.4, 0)
 	add_child(rig)
 	return rig
 
@@ -134,6 +198,16 @@ func _build_ui() -> TouchJoystick:
 		l.add_theme_font_override("font", UiTheme.BOLD)
 		l.add_theme_font_size_override("font_size", 24)
 		row.add_child(l)
+	var dot := Label.new()
+	dot.text = "·"
+	dot.add_theme_font_override("font", UiTheme.BOLD)
+	dot.add_theme_font_size_override("font_size", 24)
+	row.add_child(dot)
+	clock_label = Label.new()
+	clock_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	clock_label.add_theme_font_override("font", UiTheme.BOLD)
+	clock_label.add_theme_font_size_override("font_size", 24)
+	row.add_child(clock_label)
 
 	var gear := Button.new()
 	gear.icon = _gear_icon()
@@ -149,6 +223,11 @@ func _build_ui() -> TouchJoystick:
 	gear.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	gear.pressed.connect(func() -> void: layer.add_child(SettingsPanel.new()))
 	layer.add_child(gear)
+
+	action_button = ActionButton.new()
+	layer.add_child(action_button)
+	dialogue = DialogueBox.new()
+	layer.add_child(dialogue)
 	return joystick
 
 

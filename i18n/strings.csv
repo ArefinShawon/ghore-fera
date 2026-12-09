@@ -26,4 +26,16 @@ TEXT_XLARGE,Extra large,আরও বড়
 CLOSE,Close,বন্ধ করো
 PLACE_COURTYARD,Nanabari courtyard,নানাবাড়ির উঠান
 SEASON_SHOROT,Shorot,শরৎ
+TIME_DAWN,Dawn,ভোর
+TIME_MORNING,Morning,সকাল
+TIME_NOON,Noon,দুপুর
+TIME_AFTERNOON,Afternoon,বিকেল
+TIME_EVENING,Evening,সন্ধ্যা
+TIME_NIGHT,Night,রাত
+ACTION_TALK,Talk,কথা বলো
+TAP_CONTINUE,Tap to continue ▸,চাপ দাও ▸
+NANI,Nani,নানি
+NANI_HELLO_1,"You're here, dear! Was the journey alright?","এসে পড়েছিস, সোনা! পথে কষ্ট হয়নি তো?"
+NANI_HELLO_2,It's an autumn morning. Look how blue the sky is!,"আজ শরতের সকাল। আকাশটা দেখ, কী নীল!"
+NANI_HELLO_3,Have a look around the courtyard. I'll give you some chores in a bit.,উঠানটা ঘুরে দেখ। একটু পরে তোকে কিছু কাজ দেব।
 TEST_EN_ONLY,English only,
