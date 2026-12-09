@@ -203,7 +203,7 @@ func _update_language_button() -> void:
 func _refresh_model() -> void:
 	for c in _turntable.get_children():
 		c.queue_free()
-	_turntable.add_child(PlaceholderModel.build(_gender, SaveData.OUTFITS[_gender][_outfit]))
+	_turntable.add_child(Avatar.build(_gender, SaveData.OUTFITS[_gender][_outfit]))
 
 
 func _on_gender(g: String) -> void:

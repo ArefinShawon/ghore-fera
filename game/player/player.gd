@@ -17,7 +17,7 @@ var input_locked := false
 ## What the player is carrying (grain bowl, watering can), or null.
 var held: Node3D
 
-@onready var model: Node3D = $Model
+@onready var model: Avatar = $Model
 
 
 func _physics_process(delta: float) -> void:
@@ -41,6 +41,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 9.8 * delta
 	move_and_slide()
 	speed = flat.length()
+	model.set_speed(speed)
 
 	if flat.length() > 0.1:
 		var target_yaw := atan2(flat.x, flat.z)

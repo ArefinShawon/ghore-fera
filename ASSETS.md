@@ -15,3 +15,13 @@ repo (`assets_private/`, not in this repo) and are marked **private**.
 | Tool | Path | Source | License |
 |---|---|---|---|
 | GUT 9.6.1 (unit tests) | `addons/gut/` | [bitwes/Gut](https://github.com/bitwes/Gut) | MIT |
+
+## Characters and animation (stand-ins)
+
+- `assets/models/characters/Superhero_{Male,Female}_FullBody.gltf` plus base-colour textures:
+  Quaternius, Universal Base Characters (Standard), CC0 1.0. Normal/roughness maps removed and
+  textures downscaled to 1024 px for size (the game uses toon shading).
+- `assets/animations/avatar_anims.res`: Idle, Walk, Jog_Fwd, Sprint, Interact, PickUp_Table cut from
+  Quaternius Universal Animation Library (Standard), CC0 1.0, by `tools/make_anim_library.gd`.
+- Clothes and hair are simple bone-attached shapes built in `game/player/avatar.gd`.
+  These are placeholders until the VRoid characters replace them.

@@ -152,7 +152,7 @@ func _build_player() -> Player:
 	shape.position.y = 0.75
 	p.add_child(shape)
 
-	var model := PlaceholderModel.build(Game.save.gender, Game.save.outfit_color())
+	var model := Avatar.build(Game.save.gender, Game.save.outfit_color())
 	model.rotation.y = PI  # face into the courtyard, away from the camera
 	p.add_child(model)
 
