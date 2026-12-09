@@ -1,0 +1,19 @@
+# Godot
+.godot/
+/android/
+*.translation
+
+# Builds
+/build/
+*.apk
+*.aab
+*.idsig
+
+# Private third-party assets (Mixamo, VRoid samples, restricted AI output).
+# Fetched by tools/fetch_assets.sh from the private assets repo. Never commit.
+/assets_private/
+
+# Signing
+*.keystore
+*.jks
+export_credentials.cfg
