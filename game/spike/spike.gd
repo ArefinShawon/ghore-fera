@@ -37,6 +37,7 @@ func _ready() -> void:
 func _build_world_look() -> void:
 	day = WorldLook.build(self, 8.5)
 	sun = day.sun
+	day.hold_at_dusk = true
 	day.day_ended.connect(_on_day_ended)
 
 
@@ -108,6 +109,13 @@ func _on_day_ended() -> void:
 	Game.save.day += 1
 	book.start_day(Game.save.day)
 	Game.save_game()
+	# Fade out at dusk, reset to dawn behind the black, fade back in.
+	player.input_locked = true
+	hud.fade_through(
+		day.begin_next_day,
+		tr("HUD_DAY") % Lang.num(Game.save.day),
+		func() -> void: player.input_locked = false
+	)
 
 
 func _on_talk(lines: Array) -> void:

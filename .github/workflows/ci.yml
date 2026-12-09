@@ -109,6 +109,10 @@ jobs:
 
   deploy-web:
     # Publishes the web build to GitHub Pages on every push to main.
+    # continue-on-error: fails with 404 until Pages is switched on (repo
+    # Settings > Pages > Source: GitHub Actions). Remove this line afterwards
+    # so a real deploy failure turns the run red.
+    continue-on-error: true
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test-and-build
     runs-on: ubuntu-latest

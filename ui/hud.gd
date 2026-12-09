@@ -16,6 +16,8 @@ var _coin_label: Label
 var _coin_chip: PanelContainer
 var _chores: HBoxContainer
 var _icons: Dictionary = {}
+var _veil: ColorRect
+var _veil_label: Label
 
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 	add_child(action_button)
 	dialogue = DialogueBox.new()
 	add_child(dialogue)
+	_build_veil()
 
 
 func set_time(day: int, period_key: String, clock: String) -> void:
@@ -170,6 +173,40 @@ func _build_gear() -> void:
 	gear.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	gear.pressed.connect(func() -> void: add_child(SettingsPanel.new()))
 	add_child(gear)
+
+
+## Fade to black, run `midway` (state changes, lighting reset), show `caption`,
+## then fade back in. `done` runs once the screen is clear again.
+func fade_through(midway: Callable, caption: String, done := Callable()) -> void:
+	_veil_label.text = caption
+	_veil.visible = true
+	var tw := create_tween()
+	tw.tween_property(_veil, "modulate:a", 1.0, 1.0)
+	tw.tween_callback(midway)
+	tw.tween_interval(1.2)
+	tw.tween_property(_veil, "modulate:a", 0.0, 1.0)
+	tw.tween_callback(func() -> void: _veil.visible = false)
+	if done.is_valid():
+		tw.tween_callback(done)
+
+
+func _build_veil() -> void:
+	_veil = ColorRect.new()
+	_veil.color = Color("1d1409")
+	_veil.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	_veil.modulate.a = 0.0
+	_veil.visible = false
+	add_child(_veil)
+	_veil_label = Label.new()
+	_veil_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_veil_label.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_veil_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_veil_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_veil_label.add_theme_font_override("font", UiTheme.BOLD)
+	_veil_label.add_theme_font_size_override("font_size", 56)
+	_veil_label.add_theme_color_override("font_color", Color("fff6e4"))
+	_veil.add_child(_veil_label)
 
 
 static func chip_box(radius := 22) -> StyleBoxFlat:

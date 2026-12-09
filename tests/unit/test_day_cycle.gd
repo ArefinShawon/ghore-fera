@@ -40,3 +40,21 @@ func test_clock_is_twelve_hour() -> void:
 	assert_eq(DayCycle.clock(8.5), "8:30")
 	assert_eq(DayCycle.clock(12.25), "12:15")
 	assert_eq(DayCycle.clock(18.0), "6:00")
+
+
+func test_hold_at_dusk_waits_for_next_day() -> void:
+	var d := DayCycle.new()
+	d.hold_at_dusk = true
+	d.hour = 18.99
+	d.day_seconds = 1.0
+	add_child_autofree(d)
+	watch_signals(d)
+	d._process(0.5)
+	assert_signal_emit_count(d, "day_ended", 1)
+	assert_eq(d.hour, DayCycle.DAY_END)
+	assert_false(d.running)
+	d._process(5.0)
+	assert_signal_emit_count(d, "day_ended", 1)
+	d.begin_next_day()
+	assert_eq(d.hour, DayCycle.DAY_START)
+	assert_true(d.running)

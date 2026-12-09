@@ -20,6 +20,9 @@ const KEYS := [
 @export var day_seconds := 600.0
 @export var hour := 8.5
 @export var running := true
+## When true the day stops at dusk after emitting day_ended, and waits for
+## begin_next_day(), so the caller can fade out instead of snapping to dawn.
+@export var hold_at_dusk := false
 ## Seconds between light updates. Changing sky colours re-bakes sky radiance,
 ## so don't do it every frame; game time moves ~1 minute per real second.
 @export var update_interval := 0.33
@@ -92,13 +95,25 @@ func _process(delta: float) -> void:
 	if running:
 		hour = advance(hour, delta, day_seconds)
 		if hour >= DAY_END:
-			hour = DAY_START
+			if hold_at_dusk:
+				hour = DAY_END
+				running = false
+			else:
+				hour = DAY_START
 			day_ended.emit()
 			_since_update = INF
 	_since_update += delta
 	if _since_update >= update_interval:
 		_since_update = 0.0
 		apply()
+
+
+## Start the next morning after a hold_at_dusk day.
+func begin_next_day() -> void:
+	hour = DAY_START
+	running = true
+	_since_update = INF
+	apply()
 
 
 func apply() -> void:
