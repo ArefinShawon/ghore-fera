@@ -1,10 +1,8 @@
 extends Node
-## First scene: new players pick a character, returning players go straight in.
+## First scene: hands over to the title screen.
 
-const CHARACTER_SELECT := "res://ui/character_select.tscn"
-const WORLD := "res://game/spike/spike.tscn"
+const TITLE := "res://ui/title_screen.tscn"
 
 
 func _ready() -> void:
-	var next := WORLD if Game.save.has_player else CHARACTER_SELECT
-	get_tree().change_scene_to_file.call_deferred(next)
+	get_tree().change_scene_to_file.call_deferred(TITLE)

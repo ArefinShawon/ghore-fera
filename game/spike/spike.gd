@@ -3,11 +3,8 @@ extends Node3D
 
 const PLAYER_SCRIPT := preload("res://game/player/player.gd")
 const CAMERA_SCRIPT := preload("res://game/player/camera_rig.gd")
-const COMPAT_LIGHT_SCALE := 0.6
 
 var sun: DirectionalLight3D
-var env: Environment
-var sky_mat: ProceduralSkyMaterial
 var day: DayCycle
 var player: Player
 var hud: Hud
@@ -21,9 +18,8 @@ var _assign_after_talk := false
 
 
 func _ready() -> void:
-	_build_environment()
+	_build_world_look()
 	add_child(Courtyard.new())
-	_build_day_cycle()
 	player = _build_player()
 	var rig := _build_camera(player)
 	_build_ui()
@@ -38,51 +34,9 @@ func _ready() -> void:
 	_apply_settings()
 
 
-func _build_environment() -> void:
-	env = Environment.new()
-	sky_mat = ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color("3f8fd2")
-	sky_mat.sky_horizon_color = Color("cfe6ee")
-	sky_mat.ground_horizon_color = Color("cfe6ee")
-	sky_mat.ground_bottom_color = Color("8dbb5a")
-	var sky := Sky.new()
-	sky.sky_material = sky_mat
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("a8a4c8")
-	env.ambient_light_energy = 0.42
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.fog_enabled = true
-	env.fog_light_color = Color("dbe8ee")
-	env.fog_density = 0.003
-	env.fog_sky_affect = 0.2
-	var world_env := WorldEnvironment.new()
-	world_env.environment = env
-	add_child(world_env)
-
-	sun = DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48, -35, 0)
-	sun.light_color = Color("fff2dc")
-	sun.light_energy = 0.85
-	# The Compatibility renderer (web) lights brighter than Mobile; even it out.
-	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
-		sun.light_energy *= COMPAT_LIGHT_SCALE
-		env.ambient_light_energy *= COMPAT_LIGHT_SCALE
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 40.0
-	add_child(sun)
-
-
-func _build_day_cycle() -> void:
-	day = DayCycle.new()
-	day.sun = sun
-	day.env = env
-	day.sky_material = sky_mat
-	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
-		day.light_scale = COMPAT_LIGHT_SCALE
-	add_child(day)
-	day.apply()
+func _build_world_look() -> void:
+	day = WorldLook.build(self, 8.5)
+	sun = day.sun
 	day.day_ended.connect(_on_day_ended)
 
 

@@ -53,4 +53,10 @@ CHORE_FEED_CHICKENS,Feed the hens,মুরগিকে খাবার দা�
 CHORE_WATER_PLANTS,Water the vegetables,সবজিতে পানি দাও
 CHORE_CATCH_FISH,Catch a fish,একটা মাছ ধরো
 HUD_DAY,Day %s,দিন %s
+TITLE_TAGLINE,Autumn days at Nani's village home,নানাবাড়িতে শরতের দিন
+CONTINUE,Continue,চালিয়ে যাও
+NEW_GAME,New game,নতুন খেলা
+NEW_GAME_CONFIRM,Start a new game? Your current progress will be lost.,নতুন খেলা শুরু করবে? এখনকার অগ্রগতি মুছে যাবে।
+CANCEL,Cancel,বাতিল
+START_OVER,Start over,নতুন করে শুরু
 TEST_EN_ONLY,English only,
