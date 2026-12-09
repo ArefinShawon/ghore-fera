@@ -4,7 +4,10 @@ A cozy 3D village life game set in Bangladesh. A city kid visits their
 nanabari, helps Nani and Nana with farm chores, explores the village and
 lives through all six seasons.
 
-Status: early development (month 1, week 1).
+Status: first playable (month 1 done, v0.1.0 pending owner playtest).
+Play in the browser: https://arefinshawon.github.io/ghore-fera/ (live once GitHub Pages is set to *GitHub Actions* in the repo settings).
+
+Controls: left thumb (or WASD) walks, Shift runs, drag the right side to look around, E / Space is the action button.
 Design: [docs/plans/2026-12-09-ghore-fera-design.md](docs/plans/2026-12-09-ghore-fera-design.md)
 Plan: [docs/plans/2026-12-09-ghore-fera-month1-plan.md](docs/plans/2026-12-09-ghore-fera-month1-plan.md)
 
