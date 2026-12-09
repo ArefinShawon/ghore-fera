@@ -8,6 +8,9 @@ const SAVE_PATH := "user://save.json"
 
 var settings: GameSettings
 var save: SaveData
+## Where save_game() writes. Tests point this elsewhere so they never touch
+## the real save.
+var save_path := SAVE_PATH
 
 
 func _ready() -> void:
@@ -24,7 +27,7 @@ func save_settings() -> void:
 
 
 func save_game() -> void:
-	save.save_to(SAVE_PATH)
+	save.save_to(save_path)
 
 
 func vibrate(ms := 25) -> void:

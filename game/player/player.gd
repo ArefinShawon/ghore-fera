@@ -7,12 +7,15 @@ const RUN_SPEED := 5.0
 const ACCEL := 12.0
 const DECEL := 14.0
 const TURN_SPEED := 10.0
+const HOLD_OFFSET := Vector3(0.0, 0.85, 0.32)
 
 var joystick: TouchJoystick
 var camera_rig: Node3D
 var speed := 0.0
 ## Set while a dialogue or menu owns the screen; the player stands still.
 var input_locked := false
+## What the player is carrying (grain bowl, watering can), or null.
+var held: Node3D
 
 @onready var model: Node3D = $Model
 
@@ -44,6 +47,26 @@ func _physics_process(delta: float) -> void:
 		model.rotation.y = lerp_angle(
 			model.rotation.y, target_yaw, clampf(TURN_SPEED * delta, 0.0, 1.0)
 		)
+
+
+## Carry `item` in front of the chest. The previous item, if any, is returned.
+func hold(item: Node3D) -> Node3D:
+	var old := release()
+	held = item
+	if item.get_parent():
+		item.get_parent().remove_child(item)
+	model.add_child(item)
+	item.transform = Transform3D(Basis.IDENTITY, HOLD_OFFSET)
+	return old
+
+
+## Stop carrying; the item is detached and handed back to the caller.
+func release() -> Node3D:
+	var item := held
+	held = null
+	if item and item.get_parent():
+		item.get_parent().remove_child(item)
+	return item
 
 
 func _read_input() -> Vector2:

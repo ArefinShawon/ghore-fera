@@ -19,8 +19,21 @@ const LINES := [
 ]
 
 var player: Node3D
+var book: ChoreBook
 var _model: Node3D
 var _t := 0.0
+
+
+## What Nani says, given today's chores: greeting and chores, a reminder, or thanks.
+static func lines_for(chores: ChoreBook) -> Array:
+	if chores == null or not chores.assigned:
+		var out := LINES.duplicate()
+		for key in ["NANI_CHORES_1", "NANI_CHORES_2", "NANI_CHORES_3"]:
+			out.append({"speaker": "NANI", "text": key})
+		return out
+	if chores.all_done():
+		return [{"speaker": "NANI", "text": "NANI_THANKS"}]
+	return [{"speaker": "NANI", "text": "NANI_REMIND"}]
 
 
 func _ready() -> void:
@@ -39,7 +52,7 @@ func _ready() -> void:
 	talk.action_key = "ACTION_TALK"
 	talk.pick_priority = 0.3
 	talk.position.y = 0.8
-	talk.interacted.connect(func(_p: Player) -> void: talk_requested.emit(LINES))
+	talk.interacted.connect(func(_p: Player) -> void: talk_requested.emit(lines_for(book)))
 	add_child(talk)
 
 
@@ -64,8 +77,12 @@ func _build_model() -> Node3D:
 	_part(m, _sphere(0.17), Vector3(0, 1.43, 0), SKIN)
 	_part(m, _sphere(0.185, 0.85), Vector3(0, 1.48, -0.03), SARI)
 	_part(m, _sphere(0.165, 0.6), Vector3(0, 1.5, 0.02), HAIR)
-	_part(m, _torus(0.045, 0.006), Vector3(-0.055, 1.44, 0.16), Color("6b5a4a"), Vector3(PI / 2, 0, 0))
-	_part(m, _torus(0.045, 0.006), Vector3(0.055, 1.44, 0.16), Color("6b5a4a"), Vector3(PI / 2, 0, 0))
+	_part(
+		m, _torus(0.045, 0.006), Vector3(-0.055, 1.44, 0.16), Color("6b5a4a"), Vector3(PI / 2, 0, 0)
+	)
+	_part(
+		m, _torus(0.045, 0.006), Vector3(0.055, 1.44, 0.16), Color("6b5a4a"), Vector3(PI / 2, 0, 0)
+	)
 	return m
 
 

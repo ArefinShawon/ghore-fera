@@ -327,6 +327,74 @@ def ui_tap():
     write_wav("ui_tap", normalize(out, 0.6))
 
 
+def grain_scatter():
+    rng = random.Random(61)
+    out = silence(0.9)
+    for _ in range(70):
+        n = int(0.012 * RATE)
+        tick = highpass(noise(n, rng), 3000)
+        g = [tick[i] * math.exp(-i / (0.003 * RATE)) for i in range(n)]
+        mix_into(out, g, int(rng.uniform(0.0, 0.75) * RATE), rng.uniform(0.3, 1.0))
+    write_wav("grain_scatter", normalize(out, 0.6))
+
+
+def water_pour():
+    rng = random.Random(62)
+    n = int(1.6 * RATE)
+    x = lowpass(highpass(noise(n, rng), 600), 4000)
+    out = []
+    for i in range(n):
+        t = i / RATE
+        g = min(t / 0.1, 1.0) * min((1.6 - t) / 0.3, 1.0)
+        burble = 0.7 + 0.3 * math.sin(TAU * 7.0 * t + math.sin(TAU * 2.3 * t))
+        out.append(x[i] * g * burble)
+    write_wav("water_pour", normalize(out, 0.55))
+
+
+def fill_water():
+    rng = random.Random(63)
+    out = silence(1.1)
+    t = 0.0
+    while t < 1.0:
+        f = rng.uniform(300, 700) * (1.0 + t * 0.6)
+        mix_into(out, tone_sweep(f, f * 1.6, 0.05, (1.0,)), int(t * RATE), 0.5)
+        t += rng.uniform(0.03, 0.09)
+    mix_into(out, [v * 0.3 for v in lowpass(noise(len(out), rng), 1200)], 0)
+    write_wav("fill_water", normalize(out, 0.55))
+
+
+def splash():
+    rng = random.Random(64)
+    n = int(0.7 * RATE)
+    x = lowpass(noise(n, rng), 2500)
+    out = []
+    for i in range(n):
+        t = i / RATE
+        out.append(x[i] * min(t / 0.01, 1.0) * math.exp(-t / 0.15))
+    write_wav("splash", normalize(out, 0.7))
+
+
+def chime():
+    n = int(0.9 * RATE)
+    out = silence(0.9)
+    for k, (hz, start) in enumerate([(784, 0.0), (988, 0.09), (1319, 0.18)]):
+        s0 = int(start * RATE)
+        note = [
+            (math.sin(TAU * hz * i / RATE) + 0.3 * math.sin(TAU * hz * 2 * i / RATE)) * math.exp(-i / (0.25 * RATE))
+            for i in range(n - s0)
+        ]
+        mix_into(out, note, s0, 0.6)
+    write_wav("chime", normalize(out, 0.6))
+
+
+def cluck():
+    out = silence(0.6)
+    for k, t in enumerate([0.0, 0.16, 0.28]):
+        f = 520 + 60 * k
+        mix_into(out, tone_sweep(f, f * 0.7, 0.08, (1.0, 0.5, 0.3, 0.2)), int(t * RATE), 0.8)
+    write_wav("cluck", normalize(out, 0.6))
+
+
 def main():
     music("music_morning", MORNING, 62, 72, 1)
     music("music_evening", EVENING, 57, 58, 2)
@@ -340,6 +408,12 @@ def main():
     footstep("step_2", 52, 1500)
     footstep("step_3", 53, 1000)
     ui_tap()
+    grain_scatter()
+    water_pour()
+    fill_water()
+    splash()
+    chime()
+    cluck()
 
 
 if __name__ == "__main__":

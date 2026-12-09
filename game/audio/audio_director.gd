@@ -23,6 +23,15 @@ const STEPS: Array[AudioStream] = [
 	preload("res://assets/audio/step_3.wav"),
 ]
 const UI_TAP := preload("res://assets/audio/ui_tap.wav")
+const SFX := {
+	"grain_scatter": preload("res://assets/audio/grain_scatter.wav"),
+	"water_pour": preload("res://assets/audio/water_pour.wav"),
+	"fill_water": preload("res://assets/audio/fill_water.wav"),
+	"splash": preload("res://assets/audio/splash.wav"),
+	"chime": preload("res://assets/audio/chime.wav"),
+	"cluck": preload("res://assets/audio/cluck.wav"),
+}
+const SFX_VOICES := 4
 
 ## Seconds for a full crossfade between tracks.
 const CROSSFADE := 4.0
@@ -45,6 +54,8 @@ var _rng := RandomNumberGenerator.new()
 var _bird_player: AudioStreamPlayer3D
 var _step_player: AudioStreamPlayer
 var _ui_player: AudioStreamPlayer
+var _sfx: Array[AudioStreamPlayer] = []
+var _next_sfx := 0
 
 
 ## Which music track fits an hour.
@@ -81,6 +92,12 @@ func _ready() -> void:
 	_ui_player.bus = "SFX"
 	_ui_player.volume_db = -8.0
 	add_child(_ui_player)
+	for i in SFX_VOICES:
+		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
+		p.volume_db = -6.0
+		add_child(p)
+		_sfx.append(p)
 
 
 func _make_loop(stream: AudioStream, bus: String) -> AudioStreamPlayer:
@@ -185,3 +202,14 @@ func play_ui() -> void:
 	_ui_player.stream = UI_TAP
 	_ui_player.pitch_scale = _rng.randf_range(0.97, 1.03)
 	_ui_player.play()
+
+
+## One-shot effect by name (see SFX); round-robins a few voices.
+func play_sfx(sfx_name: String) -> void:
+	if not started or not SFX.has(sfx_name):
+		return
+	var p := _sfx[_next_sfx]
+	_next_sfx = (_next_sfx + 1) % _sfx.size()
+	p.stream = SFX[sfx_name]
+	p.pitch_scale = _rng.randf_range(0.96, 1.04)
+	p.play()

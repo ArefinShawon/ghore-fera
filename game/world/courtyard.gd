@@ -25,7 +25,6 @@ func _ready() -> void:
 	_build_mango_tree(Vector3(15, 0, -14), 7.0, 4.0)
 	for p in [Vector3(7, 0, -11), Vector3(9, 0, -9), Vector3(-6, 0, 10)]:
 		_build_banana(p)
-	_build_vegetable_plot(Vector3(-3, 0, 9))
 	_build_palms()
 	_build_bushes()
 	_build_fence()
@@ -258,15 +257,6 @@ func _build_banana(at: Vector3) -> void:
 		pivot.add_child(leaf)
 
 
-func _build_vegetable_plot(at: Vector3) -> void:
-	for row in 3:
-		var z := row * 1.2
-		_add_box(Vector3(5, 0.3, 0.7), at + Vector3(0, 0.15, z), Color("8b5e3c"), false)
-		for c in 6:
-			_add_sphere(0.28, at + Vector3(-2.1 + c * 0.84, 0.45, z), Color("5fa548"), 0.0)
-
-
-## Coconut palms: a loose ring around the homestead plus a few by the pond.
 func _build_palms() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7

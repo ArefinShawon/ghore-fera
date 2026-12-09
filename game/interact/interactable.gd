@@ -4,6 +4,9 @@ extends Area3D
 ## (a translation key) when this is the best target in reach.
 
 signal interacted(player: Player)
+## Emitted while the action button is held on a hold target.
+signal hold_started
+signal hold_stopped
 
 ## Physics layer shared with Interactor.
 const LAYER := 3
@@ -11,6 +14,10 @@ const LAYER := 3
 @export var action_key := "ACTION_TALK"
 @export var pick_priority := 0.0
 @export var reach := 1.8
+## Disabled interactables are skipped by the Interactor.
+@export var enabled := true
+## Seconds the action button must be held; 0 means a tap.
+@export var hold_seconds := 0.0
 
 
 func _ready() -> void:

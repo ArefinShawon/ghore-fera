@@ -49,9 +49,11 @@ func _physics_process(_delta: float) -> void:
 	var found: Array[Interactable] = []
 	var candidates := []
 	for a in areas:
-		if a is Interactable:
+		if a is Interactable and (a as Interactable).enabled:
 			found.append(a)
-			candidates.append({"pos": a.global_position, "priority": (a as Interactable).pick_priority})
+			candidates.append(
+				{"pos": a.global_position, "priority": (a as Interactable).pick_priority}
+			)
 	var forward := Vector3.FORWARD
 	if player:
 		forward = player.model.global_basis.z

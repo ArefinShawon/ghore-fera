@@ -18,7 +18,9 @@ func test_front_beats_slightly_nearer_behind() -> void:
 
 
 func test_priority_breaks_ties() -> void:
-	var c := [{"pos": Vector3(1, 0, 1), "priority": 0.0}, {"pos": Vector3(-1, 0, 1), "priority": 0.5}]
+	var c := [
+		{"pos": Vector3(1, 0, 1), "priority": 0.0}, {"pos": Vector3(-1, 0, 1), "priority": 0.5}
+	]
 	assert_eq(Interactor.pick_best(Vector3.ZERO, FORWARD, c), 1)
 
 

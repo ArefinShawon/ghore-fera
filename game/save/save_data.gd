@@ -17,6 +17,8 @@ var outfit := 0
 var day := 1
 var season := "shorot"
 var coins := 0
+## ChoreBook.to_dict() for the current day.
+var chores: Dictionary = {}
 
 
 static func load_from(path: String) -> SaveData:
@@ -50,6 +52,8 @@ static func from_dict(d: Dictionary) -> SaveData:
 	s.day = maxi(int(d.get("day", 1)), 1)
 	s.season = str(d.get("season", s.season))
 	s.coins = maxi(int(d.get("coins", 0)), 0)
+	var ch: Variant = d.get("chores", {})
+	s.chores = ch if ch is Dictionary else {}
 	return s
 
 
@@ -71,6 +75,7 @@ func to_dict() -> Dictionary:
 		"day": day,
 		"season": season,
 		"coins": coins,
+		"chores": chores,
 	}
 
 
