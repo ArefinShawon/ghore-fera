@@ -128,7 +128,5 @@ func _garment(
 		var dir := along.normalized()
 		var up := Vector3.UP.cross(dir)
 		var axis := up.normalized() if up.length() > 0.001 else Vector3.RIGHT
-		mi.transform = Transform3D(
-			Basis(axis, Vector3.UP.angle_to(dir)), dir * length * 0.5
-		)
+		mi.transform = Transform3D(Basis(axis, Vector3.UP.angle_to(dir)), dir * length * 0.5)
 	attach.add_child(mi)

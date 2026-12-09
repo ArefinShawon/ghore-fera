@@ -25,3 +25,7 @@ repo (`assets_private/`, not in this repo) and are marked **private**.
   Quaternius Universal Animation Library (Standard), CC0 1.0, by `tools/make_anim_library.gd`.
 - Clothes and hair are simple bone-attached shapes built in `game/player/avatar.gd`.
   These are placeholders until the VRoid characters replace them.
+
+## Goats, ducks, rice paddy
+
+Built in code (`game/world/goat.gd`, `duck.gd`, `paddy.gd`) from primitive shapes; no external assets.

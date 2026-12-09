@@ -52,6 +52,31 @@ func _build_audio() -> void:
 	cow.position = Vector3(-7.4, 0, -2.2)
 	cow.rotation.y = 2.7
 	add_child(cow)
+	_build_critters()
+
+
+func _build_critters() -> void:
+	for spec: Array in [
+		[Vector3(3.5, 0, -0.5), Color("e6dcc8")], [Vector3(6.5, 0, -3.0), Color("7a5236")]
+	]:
+		var goat := Goat.new()
+		goat.name = "Goat%d" % get_child_count()
+		goat.home = spec[0]
+		goat.position = spec[0]
+		goat.roam = 2.5
+		goat.coat = spec[1]
+		goat.scale = Vector3.ONE * 1.25
+		add_child(goat)
+	for i in 3:
+		var duck := Duck.new()
+		duck.name = "Duck%d" % i
+		duck.home = Vector3(11, 0, 5)
+		duck.position = Vector3(11 + (i - 1) * 1.5, 0, 5 + (i % 2) * 1.2)
+		duck.roam = 3.8
+		add_child(duck)
+	var paddy := Paddy.new()
+	paddy.position = Vector3(-25, 0, 6)
+	add_child(paddy)
 
 
 func _build_nani() -> void:
