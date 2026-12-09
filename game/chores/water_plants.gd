@@ -143,4 +143,6 @@ static func _torus(r: float, thick: float) -> TorusMesh:
 	var t := TorusMesh.new()
 	t.inner_radius = r - thick
 	t.outer_radius = r + thick
+	t.rings = 16
+	t.ring_segments = 6
 	return t

@@ -66,7 +66,9 @@ static func _chain(node: Node3D, top: Node3D) -> Transform3D:
 
 ## Many copies of one model as MultiMesh (one draw per surface).
 ## Each transform places a copy that `spawn` would have built at that spot.
-static func scatter(model: String, height: float, placements: Array[Transform3D]) -> Node3D:
+static func scatter(
+	model: String, height: float, placements: Array[Transform3D], shadows := true
+) -> Node3D:
 	var template := spawn(model, height)
 	var inner: Node3D = template.get_child(0)
 	var root := Node3D.new()
@@ -87,6 +89,8 @@ static func scatter(model: String, height: float, placements: Array[Transform3D]
 		mm.mesh = mesh
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
+		if not shadows:
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mmi)
 	template.free()
 	return root

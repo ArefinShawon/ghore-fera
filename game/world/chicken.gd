@@ -8,6 +8,8 @@ const WALK_SPEED := 0.55
 const RUN_SPEED := 2.6
 const TURN_SPEED := 8.0
 
+static var _mesh_cache: Dictionary = {}
+
 @export var home := Vector3.ZERO
 @export var roam := 4.0
 @export var feather := Color("f3ede0")
@@ -84,48 +86,69 @@ func _step_toward(goal: Vector3, speed: float, delta: float) -> bool:
 
 
 func _build() -> void:
-	_body = Node3D.new()
+	var meshes := _meshes(feather)
+	_body = MeshInstance3D.new()
+	(_body as MeshInstance3D).mesh = meshes[0]
+	(_body as MeshInstance3D).material_override = Toon.vertex_color_material(0.01)
 	add_child(_body)
-	_part(_body, _sphere(0.15, Vector3(1.0, 0.85, 1.25)), Vector3(0, 0.2, 0), feather, 0.012)
-	_part(
-		_body,
-		_sphere(0.08, Vector3(0.6, 1.2, 0.8)),
-		Vector3(0, 0.3, -0.16),
-		feather.darkened(0.12),
-		0.01
-	)
-	_head = Node3D.new()
+	_head = MeshInstance3D.new()
+	(_head as MeshInstance3D).mesh = meshes[1]
+	(_head as MeshInstance3D).material_override = Toon.vertex_color_material(0.01)
+	(_head as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_head.position = Vector3(0, 0.36, 0.13)
 	_body.add_child(_head)
-	_part(_head, _sphere(0.075, Vector3.ONE), Vector3.ZERO, feather, 0.01)
-	_part(
-		_head, _sphere(0.035, Vector3(0.5, 1.0, 1.4)), Vector3(0, 0.07, 0.0), Color("d23a2e"), 0.0
-	)
-	_part(
-		_head, _sphere(0.025, Vector3(0.6, 0.6, 1.4)), Vector3(0, -0.01, 0.08), Color("e9b13c"), 0.0
-	)
-	_part(
-		_head, _sphere(0.018, Vector3(0.6, 1.2, 0.6)), Vector3(0, -0.06, 0.05), Color("d23a2e"), 0.0
-	)
-	for side: float in [-1.0, 1.0]:
-		_part(
-			_body,
-			_sphere(0.012, Vector3(1, 9, 1)),
-			Vector3(side * 0.05, 0.06, 0.02),
-			Color("e2a13a"),
-			0.0
+
+
+## Body and head as two merged meshes per feather colour, shared by all hens.
+static func _meshes(color: Color) -> Array:
+	var key := color.to_html()
+	if _mesh_cache.has(key):
+		return _mesh_cache[key]
+	var red := Color("d23a2e")
+	var at := func(p: Vector3) -> Transform3D: return Transform3D(Basis.IDENTITY, p)
+	var body := (
+		Toon
+		. merge(
+			[
+				[_sphere(0.15, Vector3(1.0, 0.85, 1.25)), at.call(Vector3(0, 0.2, 0)), color],
+				[
+					_sphere(0.08, Vector3(0.6, 1.2, 0.8)),
+					at.call(Vector3(0, 0.3, -0.16)),
+					color.darkened(0.12)
+				],
+				[
+					_sphere(0.012, Vector3(1, 9, 1)),
+					at.call(Vector3(-0.05, 0.06, 0.02)),
+					Color("e2a13a")
+				],
+				[
+					_sphere(0.012, Vector3(1, 9, 1)),
+					at.call(Vector3(0.05, 0.06, 0.02)),
+					Color("e2a13a")
+				],
+			]
 		)
+	)
+	var head := (
+		Toon
+		. merge(
+			[
+				[_sphere(0.075, Vector3.ONE), at.call(Vector3.ZERO), color],
+				[_sphere(0.035, Vector3(0.5, 1.0, 1.4)), at.call(Vector3(0, 0.07, 0.0)), red],
+				[
+					_sphere(0.025, Vector3(0.6, 0.6, 1.4)),
+					at.call(Vector3(0, -0.01, 0.08)),
+					Color("e9b13c")
+				],
+				[_sphere(0.018, Vector3(0.6, 1.2, 0.6)), at.call(Vector3(0, -0.06, 0.05)), red],
+			]
+		)
+	)
+	_mesh_cache[key] = [body, head]
+	return _mesh_cache[key]
 
 
-func _part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, outline: float) -> void:
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.position = pos
-	mi.material_override = Toon.material(color, outline)
-	parent.add_child(mi)
-
-
-func _sphere(r: float, stretch: Vector3) -> Mesh:
+static func _sphere(r: float, stretch: Vector3) -> Mesh:
 	var s := SphereMesh.new()
 	s.radius = r
 	s.height = r * 2.0

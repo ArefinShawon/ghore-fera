@@ -31,6 +31,8 @@ static func _capsule(r: float, h: float) -> CapsuleMesh:
 	var m := CapsuleMesh.new()
 	m.radius = r
 	m.height = h
+	m.radial_segments = 16
+	m.rings = 6
 	return m
 
 
@@ -38,6 +40,8 @@ static func _sphere(r: float, h_scale := 1.0) -> SphereMesh:
 	var m := SphereMesh.new()
 	m.radius = r
 	m.height = r * 2.0 * h_scale
+	m.radial_segments = 16
+	m.rings = 8
 	return m
 
 

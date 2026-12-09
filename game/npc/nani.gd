@@ -100,6 +100,8 @@ func _cyl(top: float, bottom: float, h: float) -> CylinderMesh:
 	c.top_radius = top
 	c.bottom_radius = bottom
 	c.height = h
+	c.radial_segments = 16
+	c.rings = 1
 	return c
 
 
@@ -107,6 +109,8 @@ func _capsule(r: float, h: float) -> CapsuleMesh:
 	var c := CapsuleMesh.new()
 	c.radius = r
 	c.height = h
+	c.radial_segments = 16
+	c.rings = 6
 	return c
 
 
@@ -114,6 +118,8 @@ func _sphere(r: float, hs := 1.0) -> SphereMesh:
 	var s := SphereMesh.new()
 	s.radius = r
 	s.height = r * 2.0 * hs
+	s.radial_segments = 16
+	s.rings = 8
 	return s
 
 
@@ -127,4 +133,6 @@ func _torus(r: float, thick: float) -> TorusMesh:
 	var t := TorusMesh.new()
 	t.inner_radius = r - thick
 	t.outer_radius = r + thick
+	t.rings = 16
+	t.ring_segments = 6
 	return t

@@ -261,14 +261,14 @@ func _build_palms() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var spots: Array[Transform3D] = []
-	for i in 14:
-		var a := TAU * i / 14.0 + rng.randf_range(-0.12, 0.12)
+	for i in 10:
+		var a := TAU * i / 10.0 + rng.randf_range(-0.12, 0.12)
 		var r := rng.randf_range(28.0, 36.0)
 		spots.append(_placement(Vector3(cos(a) * r, 0, sin(a) * r), rng, 0.8, 1.2))
 	for p: Vector3 in [Vector3(18.5, 0, 1.0), Vector3(17.0, 0, 11.5), Vector3(6.5, 0, 13.0)]:
 		spots.append(_placement(p, rng, 0.9, 1.1))
 	add_child(Props.scatter("palm", 8.0, spots))
-	for i in range(14, spots.size()):
+	for i in range(10, spots.size()):
 		var trunk := CylinderShape3D.new()
 		trunk.radius = 0.35
 		trunk.height = 3.0
@@ -280,18 +280,18 @@ func _build_bushes() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
 	var spots: Array[Transform3D] = []
-	for i in 34:
+	for i in 22:
 		var a := rng.randf_range(0.0, TAU)
 		var r := rng.randf_range(13.5, 17.0)
 		var p := Vector3(cos(a) * r, 0, sin(a) * r - 1.0)
 		if p.distance_to(Vector3(11, 0, 5)) < 7.5:
 			continue  # keep the pond bank clear
 		spots.append(_placement(p, rng, 0.7, 1.4))
-	add_child(Props.scatter("bushes", 0.9, spots))
+	add_child(Props.scatter("bushes", 0.9, spots, false))
 	var flowers: Array[Transform3D] = []
 	for p: Vector3 in [Vector3(-5.6, 0, -5.2), Vector3(5.8, 0, -5.0), Vector3(-6.8, 0, 7.2)]:
 		flowers.append(_placement(p, rng, 0.9, 1.1))
-	add_child(Props.scatter("bush_flowers", 1.3, flowers))
+	add_child(Props.scatter("bush_flowers", 1.3, flowers, false))
 
 
 ## Rail fence behind the house.
@@ -351,8 +351,8 @@ func _add_sphere(r: float, pos: Vector3, color: Color, outline := 0.03) -> void:
 	var mesh := SphereMesh.new()
 	mesh.radius = r
 	mesh.height = r * 2.0
-	mesh.radial_segments = 20
-	mesh.rings = 10
+	mesh.radial_segments = 12
+	mesh.rings = 6
 	_add_mesh(mesh, pos, color, outline)
 
 
