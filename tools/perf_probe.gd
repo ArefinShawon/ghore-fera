@@ -38,9 +38,18 @@ func _initialize() -> void:
 			var prims := 0
 			for i in 30:
 				await process_frame
-				draws += RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
-				prims += RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
+				draws += RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
+				)
+				prims += RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+				)
 			var ms := (Time.get_ticks_usec() - t0) / 30000.0
-			print("%-9s %-6s draws %4d  prims %7d  %.1f ms" % [Quality.NAMES[preset], v[0], draws / 30, prims / 30, ms])
+			print(
+				(
+					"%-9s %-6s draws %4d  prims %7d  %.1f ms"
+					% [Quality.NAMES[preset], v[0], draws / 30, prims / 30, ms]
+				)
+			)
 	DirAccess.remove_absolute("user://_perf_save.json")
 	quit()
