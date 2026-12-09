@@ -12,8 +12,12 @@ config_version=5
 
 config/name="Ghore Fera"
 config/description="A cozy village life game set in Bangladesh."
-run/main_scene="res://game/spike/spike.tscn"
+run/main_scene="res://game/boot.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+Game="*res://game/game.gd"
 
 [display]
 
@@ -34,6 +38,11 @@ theme/custom_font="res://assets/fonts/HindSiliguri-Regular.ttf"
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.bn.translation")
+locale/fallback="en"
 
 [rendering]
 

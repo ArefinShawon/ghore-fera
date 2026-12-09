@@ -1,0 +1,29 @@
+keys,en,bn
+GAME_TITLE,Ghore Fera,ঘরে ফেরা
+CHAR_TITLE,Choose your character,তোমার চরিত্র বেছে নাও
+CHAR_SUBTITLE,You're off to nanabari for the holidays!,ছুটিতে নানাবাড়ি যাচ্ছ!
+GIRL,Girl,মেয়ে
+BOY,Boy,ছেলে
+NAME,Name,নাম
+NAME_HINT,Type your name,তোমার নাম লেখো
+DEFAULT_NAME_GIRL,Mitu,মিতু
+DEFAULT_NAME_BOY,Rafi,রাফি
+OUTFIT,Outfit colour,পোশাকের রং
+START,Start,শুরু করো
+SETTINGS,Settings,সেটিংস
+LANGUAGE,Language,ভাষা
+MUSIC,Music,মিউজিক
+SOUND,Sound effects,শব্দ
+QUALITY,Graphics,গ্রাফিক্স
+QUALITY_LOW,Low,কম
+QUALITY_BALANCED,Balanced,মাঝারি
+QUALITY_HIGH,High,বেশি
+HAPTICS,Vibration,ভাইব্রেশন
+TEXT_SIZE,Text size,লেখার আকার
+TEXT_NORMAL,Normal,সাধারণ
+TEXT_LARGE,Large,বড়
+TEXT_XLARGE,Extra large,আরও বড়
+CLOSE,Close,বন্ধ করো
+PLACE_COURTYARD,Nanabari courtyard,নানাবাড়ির উঠান
+SEASON_SHOROT,Shorot,শরৎ
+TEST_EN_ONLY,English only,

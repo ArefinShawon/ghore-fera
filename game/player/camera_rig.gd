@@ -7,6 +7,8 @@ const MIN_DIST := 2.5
 const MAX_DIST := 8.0
 const MIN_PITCH := deg_to_rad(-55.0)
 const MAX_PITCH := deg_to_rad(-5.0)
+const RECENTER_DELAY := 1.5
+const RECENTER_SPEED := 1.2
 
 @export var orbit_sensitivity := 0.006
 @export var follow_smoothing := 10.0
@@ -17,6 +19,7 @@ var _pitch := deg_to_rad(-18.0)
 var _touches: Dictionary = {}
 var _pinch_start_dist := 0.0
 var _pinch_start_len := 0.0
+var _idle_time := 0.0
 
 @onready var arm: SpringArm3D = $SpringArm3D
 
@@ -27,9 +30,21 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_idle_time += delta
 	if target:
 		var goal := target.global_position + Vector3(0, 1.4, 0)
 		global_position = global_position.lerp(goal, clampf(follow_smoothing * delta, 0.0, 1.0))
+		_recenter(delta)
+
+
+## While the player walks and the camera hasn't been touched for a moment,
+## ease the camera back behind the player.
+func _recenter(delta: float) -> void:
+	var player := target as Player
+	if player == null or player.speed < 0.5 or _idle_time < RECENTER_DELAY:
+		return
+	var behind := player.model.rotation.y + PI
+	rotation.y = lerp_angle(rotation.y, behind, clampf(RECENTER_SPEED * delta, 0.0, 1.0))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,6 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _orbit(relative: Vector2) -> void:
+	_idle_time = 0.0
 	rotation.y -= relative.x * orbit_sensitivity
 	_pitch = clampf(_pitch - relative.y * orbit_sensitivity, MIN_PITCH, MAX_PITCH)
 	arm.rotation.x = _pitch

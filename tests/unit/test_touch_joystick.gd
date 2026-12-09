@@ -3,8 +3,7 @@ extends GutTest
 
 func test_center_is_zero() -> void:
 	assert_eq(
-		TouchJoystick.compute_output(Vector2(100, 100), Vector2(100, 100), 90.0, 0.12),
-		Vector2.ZERO
+		TouchJoystick.compute_output(Vector2(100, 100), Vector2(100, 100), 90.0, 0.12), Vector2.ZERO
 	)
 
 
