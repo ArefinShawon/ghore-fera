@@ -5,6 +5,7 @@ extends Node3D
 const PLAYER_SCRIPT := preload("res://game/player/player.gd")
 const CAMERA_SCRIPT := preload("res://game/player/camera_rig.gd")
 const BOLD_FONT := preload("res://assets/fonts/HindSiliguri-Bold.ttf")
+const COMPAT_LIGHT_SCALE := 0.6
 
 var sun: DirectionalLight3D
 var overlay: DebugOverlay
@@ -49,6 +50,10 @@ func _build_environment() -> void:
 	sun.rotation_degrees = Vector3(-48, -35, 0)
 	sun.light_color = Color("fff2dc")
 	sun.light_energy = 0.85
+	# The Compatibility renderer (web) lights brighter than Mobile; even it out.
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		sun.light_energy *= COMPAT_LIGHT_SCALE
+		env.ambient_light_energy *= COMPAT_LIGHT_SCALE
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 40.0
 	add_child(sun)
